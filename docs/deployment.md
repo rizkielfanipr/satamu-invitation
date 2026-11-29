@@ -1,8 +1,8 @@
 # Deployment
 
-Push ke `main` menjalankan `.github/workflows/deploy.yml`: `npm ci` → `npm run validate` → `npm test` → `npm run test:e2e` → `npm run build` → `rsync` isi `dist/` lewat SSH ke cPanel. Pull request hanya validasi dan build, tanpa deploy. Bisa juga dijalankan manual dari tab **Actions → Run workflow**.
+Push ke `main` menjalankan `.github/workflows/deploy.yml`: `npm ci` → `npm run validate` → `npm test` → `npm run test:e2e` → `npm run build` → `rsync` isi `dist/` lewat SSH ke VPS Prasetya Platform. Pull request hanya validasi dan build, tanpa deploy. Bisa juga dijalankan manual dari tab **Actions → Run workflow**.
 
-Polanya sama dengan `../prasetya-webworks` (lihat `docs/deployment.md` di sana untuk detail server, DNS dan SSL).
+Polanya sama dengan `../prasetya-webworks` (lihat `docs/deployment.md` dan ADR 0014 di sana untuk detail server, DNS dan SSL).
 
 ## Secret GitHub
 
@@ -10,7 +10,7 @@ Repo → **Settings → Secrets and variables → Actions → Repository secrets
 
 | Nama | Isi |
 |---|---|
-| `SSH_PRIVATE_KEY` | Private key deploy yang sama dengan repo prasetya-webworks (`~/.ssh/griv_deploy_ed25519`, file **tanpa** `.pub`) |
+| `VPS_SITES_SSH_KEY` | Private key deploy **khusus repo ini**. Di server key ini dikunci `rrsync` ke `/var/www/sites/satamu`: hanya bisa menulis ke folder itu |
 
 ## Saklar pembayaran online
 
@@ -23,18 +23,15 @@ PUBLIC_PLATFORM_API_URL: 'https://platform.prasetyawebworks.web.id' # aktif: tom
 
 Nilainya dibaca saat build (`site.platformApiUrl` di `src/config/site.ts`), jadi berlaku setelah perubahan itu di-push ke `main` dan workflow selesai. Saklar disimpan di git, bukan di repository variable, agar setiap perubahan tercatat dan bisa di-revert. Ini bukan secret: alamat API memang terlihat di browser.
 
-Host key `server.griv.co.id` dipatok di workflow. Cara membuat atau mengganti key ada di dokumen deployment prasetya-webworks.
+Host key VPS (`SHA256:aSNVMPmEQzjYpISPr2iAyZ+0EFKOOt5cRdgBP5rq8d4`) dipatok di workflow. Cara membuat atau mengganti key ada di dokumen deployment prasetya-webworks; untuk repo ini baris di `authorized_keys` diawali `command="/usr/bin/rrsync -wo /var/www/sites/satamu",restrict`.
 
 ## Server
 
 ```
-/home/prasetya/public_html/satamu.prasetyawebworks.web.id/   ← document root subdomain, diisi oleh CI
-├── .htaccess, php.ini, .user.ini   ← dibuat cPanel, dikecualikan dari rsync (tidak ditimpa/dihapus)
-├── .well-known/                    ← validasi SSL, dikecualikan dari rsync
-└── index.html, images/, …          ← hasil build
+/var/www/sites/satamu/   ← hasil build, diisi CI (pemilik: user sites)
 ```
 
-Subdomain dibuat di cPanel → Domains. DNS dan SSL (AutoSSL) otomatis.
+Nginx (`deploy/vps/nginx/sites.conf` di repo platform) melayani `satamu.prasetyawebworks.web.id` dari folder itu. DNS di Cloudflare: A `satamu` → `43.157.251.197`, DNS only. SSL dari Let's Encrypt (certbot), diperpanjang otomatis.
 
 ## Verifikasi setelah deploy
 
