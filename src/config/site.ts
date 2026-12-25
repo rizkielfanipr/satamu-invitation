@@ -15,7 +15,7 @@ export const site = {
 		{ network: 'Facebook', icon: 'fa-facebook-f', url: 'https://www.facebook.com/' },
 	],
 	/** Satamu is a product of Prasetya Webworks ("by prasetya webworks" in the logo). */
-	parent: { name: 'Prasetya Webworks', url: 'https://prasetyawebworks.web.id' },
+	parent: { name: 'Prasetya Webworks', url: 'https://prasetyawebworks.id' },
 	/**
 	 * Prasetya Platform API origin, read at build time from PUBLIC_PLATFORM_API_URL (for example
 	 * https://platform.prasetyawebworks.web.id). Empty turns online payment off: the order form then offers

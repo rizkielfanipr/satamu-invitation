@@ -22,7 +22,7 @@ Gaya memakai Tailwind CSS v4 dan komponen shadcn/ui (React). Komponen React tanp
 ## Rencana
 
 ```text
-satamu.prasetyawebworks.web.id   (repo ini, Astro)   landing, katalog tema, form order
+satamu.prasetyawebworks.id   (repo ini, Astro)   landing, katalog tema, form order
             │ API (/api/v1/...)
             ▼
 Laravel + admin panel (repo terpisah)                order, pembayaran, pelanggan, status undangan

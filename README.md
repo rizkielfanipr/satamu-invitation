@@ -2,7 +2,7 @@
 
 Landing page dan pemesanan **Satamu**, brand undangan digital dari Prasetya Webworks.
 
-- Production (rencana): https://satamu.prasetyawebworks.web.id
+- Production (rencana): https://satamu.prasetyawebworks.id
 - Stack: Astro (statis) + Tailwind CSS v4 + shadcn/ui (React, dirender jadi HTML statis). Tooling sama dengan `../prasetya-webworks`, gaya berbeda (lihat ADR 0002).
 - Rencana besar Prasetya Group (Laravel API/admin, WordPress Multisite undangan): `../README.md`
 

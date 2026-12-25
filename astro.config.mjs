@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
 	// Production URL: used for canonical links, Open Graph URLs and the sitemap.
-	site: 'https://satamu.prasetyawebworks.web.id',
+	site: 'https://satamu.prasetyawebworks.id',
 	// React renders shadcn/ui components; without a client:* directive they ship as plain HTML, no JavaScript.
 	integrations: [react(), sitemap()],
 	vite: {

@@ -31,13 +31,13 @@ Host key VPS (`SHA256:aSNVMPmEQzjYpISPr2iAyZ+0EFKOOt5cRdgBP5rq8d4`) dipatok di w
 /var/www/sites/satamu/   ← hasil build, diisi CI (pemilik: user sites)
 ```
 
-Nginx (`deploy/vps/nginx/sites.conf` di repo platform) melayani `satamu.prasetyawebworks.web.id` dari folder itu. DNS di Cloudflare: A `satamu` → `43.157.251.197`, DNS only. SSL dari Let's Encrypt (certbot), diperpanjang otomatis.
+Nginx (`deploy/vps/nginx/sites.conf` di repo platform) melayani `satamu.prasetyawebworks.id` dari folder itu. DNS di Cloudflare: A `satamu` → `43.157.251.197`, DNS only. SSL dari Let's Encrypt (certbot), diperpanjang otomatis.
 
 ## Verifikasi setelah deploy
 
 ```sh
-curl -s -o /dev/null -w '%{http_code}\n' https://satamu.prasetyawebworks.web.id/
-curl -s https://satamu.prasetyawebworks.web.id/order/ | grep -o 'data-online-payment="[a-z]*"'
+curl -s -o /dev/null -w '%{http_code}\n' https://satamu.prasetyawebworks.id/
+curl -s https://satamu.prasetyawebworks.id/order/ | grep -o 'data-online-payment="[a-z]*"'
 ```
 
 `data-online-payment="false"` berarti mode WhatsApp saja; `"true"` berarti pembayaran online aktif.
